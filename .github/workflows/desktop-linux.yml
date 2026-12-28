@@ -1,10 +1,14 @@
-name: Linux desktop formula
+name: Linux desktop installation
 on:
   pull_request:
-    paths: ['Formula/katana-desktop*.rb', '.github/workflows/desktop-linux.yml']
+    paths: &desktop
+      - 'Casks/katana-desktop*.rb'
+      - 'Formula/katana-desktop*.rb'
+      - 'scripts/test_desktop_linux.sh'
+      - '.github/workflows/desktop-linux.yml'
   push:
     branches: [master]
-    paths: ['Formula/katana-desktop*.rb', '.github/workflows/desktop-linux.yml']
+    paths: *desktop
 permissions:
   contents: read
 jobs:
@@ -17,36 +21,29 @@ jobs:
           DEBIAN_FRONTEND: noninteractive
         run: |
           apt-get update -qq
-          apt-get install --no-install-recommends -y curl ca-certificates git file procps g++ make locales
+          apt-get install --no-install-recommends -y curl ca-certificates git file procps g++ make locales xz-utils \
+            xvfb xauth libxcb-render0 libxcb-shape0 libxcb-xfixes0 libxkbcommon-x11-0 libfontconfig1 \
+            libdbus-1-3 libx11-xcb1 libxrandr2 libxcursor1 libxi6 mesa-vulkan-drivers libvulkan1 fonts-dejavu-core
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install and test both formulas
+      - name: Test the complete tap as a new user
         shell: bash
         run: |
           set -eu
           prefix=/home/linuxbrew/.linuxbrew
           repo="$prefix/Homebrew"
-          tap="$repo/Library/Taps/yukiyukiyukihiro/homebrew-katana"
           git clone --depth=1 --branch 7.0.22 https://github.com/Homebrew/brew.git "$repo"
           test "$(git -C "$repo" rev-parse HEAD)" = "32a8866f741cf6a8768c5ce368005f2c52a9b1f0"
-          mkdir -p "$prefix/bin" "$tap/Formula"
+          mkdir -p "$prefix/bin"
           ln -s ../Homebrew/bin/brew "$prefix/bin/brew"
-          version=$(sed -n 's/^  version "\([0-9.]*\)"$/\1/p' Formula/katana-desktop.rb)
-          test -n "$version"
-          cp Formula/katana-desktop{,@"$version"}.rb "$tap/Formula/"
-          chown -R ubuntu:ubuntu /home/linuxbrew
+          git -c safe.directory="$PWD" clone --bare --no-local . /home/ubuntu/homebrew-katana.git
+          chown -R ubuntu:ubuntu /home/linuxbrew /home/ubuntu/homebrew-katana.git
           runuser -u ubuntu -- env HOME=/home/ubuntu PATH="$prefix/bin:$PATH" \
             HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ANALYTICS=1 HOMEBREW_NO_INSTALL_CLEANUP=1 \
-            bash -se -- "$version" <<'LINUX'
+            bash -se <<'LINUX'
           cd "$HOME"
           brew --version
-          for package in katana-desktop "katana-desktop@$1"; do
-            name="yukiyukiyukihiro/katana/$package"
-            # 通常版の削除で信頼設定も消えるため、版指定版の兄弟検索に備える。
-            brew trust --formula yukiyukiyukihiro/katana/katana-desktop
-            brew install --formula "$name"
-            brew test "$name"
-            brew uninstall --formula "$name"
-          done
+          brew tap yukiyukiyukihiro/katana file:///home/ubuntu/homebrew-katana.git
+          bash "$(brew --repository yukiyukiyukihiro/katana)/scripts/test_desktop_linux.sh"
           LINUX

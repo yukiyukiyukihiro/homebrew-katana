@@ -7,7 +7,7 @@ import sys
 LIMIT = 200
 EXTENSIONS = set("""
 .rs .py .rb .sh .bash .zsh .ps1 .js .ts .tsx .jsx .mjs .mts .cjs .astro .css .html
-.inc .h .mm .cc .cpp .c .m .hpp .swift .just .tf
+.inc .h .mm .cc .cpp .c .m .hpp .swift .just .tf .yml .yaml
 """.split())
 
 
