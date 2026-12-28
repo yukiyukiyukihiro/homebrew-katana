@@ -1,24 +1,24 @@
 class Kml < Formula
   desc "Markdownlint-compatible Markdown linter library and CLI"
   homepage "https://github.com/yukiyukiyukihiro/katana-markdown-linter"
-  version "0.20.7"
+  version "0.20.8"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/yukiyukiyukihiro/katana-markdown-linter/releases/download/v0.20.7/kml-v0.20.7-aarch64-apple-darwin.tar.gz"
-      sha256 "2f106a27bad5a5f31fe439f190298794dce44eba93c701203705a65f99aa51a4"
+      url "https://github.com/yukiyukiyukihiro/katana-markdown-linter/releases/download/v0.20.8/kml-v0.20.8-aarch64-apple-darwin.tar.gz"
+      sha256 "defaf766ea64d22b3582a7826bc305d6342eb098de54b757680cdfdec0660c3c"
     end
     on_intel do
-      url "https://github.com/yukiyukiyukihiro/katana-markdown-linter/releases/download/v0.20.7/kml-v0.20.7-x86_64-apple-darwin.tar.gz"
-      sha256 "673a59408bd85f62192bc526cd61206cf0708f3c582463b874661ef988fae502"
+      url "https://github.com/yukiyukiyukihiro/katana-markdown-linter/releases/download/v0.20.8/kml-v0.20.8-x86_64-apple-darwin.tar.gz"
+      sha256 "5a19d441cf2f24d227813903bb1b80a18b651e97ed6037d28651daa3ffd55262"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/yukiyukiyukihiro/katana-markdown-linter/releases/download/v0.20.7/kml-v0.20.7-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "3d86ca69dd3abd4b59f8a0ce3c306c1678e28fd36f1efe3be185018c3fce51c4"
+      url "https://github.com/yukiyukiyukihiro/katana-markdown-linter/releases/download/v0.20.8/kml-v0.20.8-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "594941963cc0ca62f3ac0a58a9584ed5a74286a64ddd63c5cc52aa77f42e0ed4"
     end
   end
 
