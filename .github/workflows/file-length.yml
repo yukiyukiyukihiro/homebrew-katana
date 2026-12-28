@@ -25,8 +25,11 @@ jobs:
           git config user.email "test@example.invalid"
           git config user.name "Fixture"
           git commit --allow-empty -qm base
-          seq 200 > sample.rb
-          python3 "$script"
-          echo line >> sample.rb
-          if python3 "$script" 2> result; then exit 1; fi
-          grep -F "sample.rb: 201 > 200" result
+          for file in sample.rb sample.sh sample.yml sample.yaml; do
+            seq 200 > "$file"
+            python3 "$script"
+            echo line >> "$file"
+            if python3 "$script" 2> result; then exit 1; fi
+            grep -F "$file: 201 > 200" result
+            seq 200 > "$file"
+          done
