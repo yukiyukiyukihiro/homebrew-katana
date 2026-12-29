@@ -1,9 +1,9 @@
 class KatanaDesktop < Formula
   desc "Markdown viewer with live preview and Mermaid diagrams"
   homepage "https://github.com/yukiyukiyukihiro/KatanA"
-  url "https://github.com/yukiyukiyukihiro/KatanA/releases/download/v0.22.54/KatanA-linux-x86_64.tar.gz"
-  version "0.22.54"
-  sha256 "2a071f12a2c38dc5e652ee3346686fae32c435e5b56ac4a3db53b0149a969a78"
+  url "https://github.com/yukiyukiyukihiro/KatanA/releases/download/v0.22.55/KatanA-linux-x86_64.tar.gz"
+  version "0.22.55"
+  sha256 "78c3375a8b4677e876b1257f0f0168a88bd111a891d5d1b83415a265f41591d2"
 
   depends_on :linux
 
