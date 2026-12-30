@@ -1,9 +1,9 @@
 cask "katana-desktop" do
-  version "0.22.55"
+  version "0.22.56"
 
   on_macos do
-    sha256 "271def3c7d59e6cd38dfe6d135607bafe2a711e8e947ee991ff861db027db132"
-    url "https://github.com/yukiyukiyukihiro/KatanA/releases/download/v0.22.55/KatanA-Desktop-0.22.55.dmg"
+    sha256 "df2eebc164215e538c01580b74253499cddfb37f38bb5a74a7ff1dc7d328881a"
+    url "https://github.com/yukiyukiyukihiro/KatanA/releases/download/v0.22.56/KatanA-Desktop-0.22.56.dmg"
 
     depends_on macos: :ventura
 
@@ -21,8 +21,8 @@ cask "katana-desktop" do
   end
 
   on_linux do
-    sha256 "78c3375a8b4677e876b1257f0f0168a88bd111a891d5d1b83415a265f41591d2"
-    url "https://github.com/yukiyukiyukihiro/KatanA/releases/download/v0.22.55/KatanA-linux-x86_64.tar.gz"
+    sha256 "4cc7a447ec8867a08bed13544b02fdb0880d65a476c37a9bbfe7203aef011291"
+    url "https://github.com/yukiyukiyukihiro/KatanA/releases/download/v0.22.56/KatanA-linux-x86_64.tar.gz"
 
     depends_on arch: :x86_64
 
